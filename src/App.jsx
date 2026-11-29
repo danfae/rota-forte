@@ -3,7 +3,7 @@ import {
   Activity, AlertCircle, ArrowRight, ArrowUpRight, CalendarDays, Check,
   CheckCircle2, Download, Edit3, Gauge, LayoutDashboard, LockKeyhole,
   LogOut, Mail, MapPin, Menu, Navigation, PackageCheck, Plus, Route, Search,
-  ShieldCheck, Trash2, Truck, UserRound, Users, X,
+  ShieldCheck, Moon, Sun, Trash2, Truck, UserRound, Users, X,
 } from 'lucide-react'
 import { hasSupabaseConfig, supabase } from './lib/supabaseClient'
 import { createRecord, deleteRecord, fetchAll, updateRecord } from './lib/dataApi'
@@ -112,6 +112,24 @@ function App() {
   const [saving, setSaving] = useState(false)
   const [toast, setToast] = useState(null)
   const [mobileMenu, setMobileMenu] = useState(false)
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = window.localStorage.getItem('rota-forte-theme-v1')
+      if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
+    } catch {
+      // O tema padrão continua disponível se o armazenamento local estiver bloqueado.
+    }
+    return 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      window.localStorage.setItem('rota-forte-theme-v1', theme)
+    } catch {
+      // A escolha permanece ativa durante esta sessão.
+    }
+  }, [theme])
 
   const notify = (message, kind = 'success') => {
     setToast({ message, kind })
@@ -328,11 +346,13 @@ function App() {
       authMode={authMode} setAuthMode={setAuthMode} recoveryMode={recoveryMode} setRecoveryMode={setRecoveryMode}
       authForm={authForm} setAuthForm={setAuthForm}
       onSubmit={handleAuth} onRecoverySubmit={handlePasswordRecovery}
-      busy={authBusy} error={authError} message={authMessage}    />
+      busy={authBusy} error={authError} message={authMessage}
+      theme={theme} onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')}
+    />
   }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
           <div className="brand-mark"><Navigation size={21} strokeWidth={2.5} /></div>
@@ -367,7 +387,20 @@ function App() {
             <button className="icon-btn menu-toggle" onClick={() => setMobileMenu(true)} aria-label="Abrir menu"><Menu size={21}/></button>
             <div><div className="breadcrumb">ROTA FORTE <span>/</span> <b>{currentTitle.toUpperCase()}</b></div><h1>{active === 'dashboard' ? 'Visão geral da operação' : currentTitle}</h1></div>
           </div>
-          <div className="topbar-actions"><div className="today-chip"><CalendarDays size={15}/>{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}</div><div className="top-avatar">{(session?.user?.email?.[0] ?? 'D').toUpperCase()}</div></div>
+          <div className="topbar-actions">
+            <div className="today-chip"><CalendarDays size={15}/>{new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+            <button
+              className="icon-btn theme-toggle"
+              type="button"
+              onClick={() => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+              title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+              aria-pressed={theme === 'dark'}
+            >
+              {theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}
+            </button>
+            <div className="top-avatar">{(session?.user?.email?.[0] ?? 'D').toUpperCase()}</div>
+          </div>
         </header>
 
         {!hasSupabaseConfig && <div className="demo-banner"><AlertCircle size={16}/><span><b>Modo demonstração:</b> dados de exemplo ficam salvos neste navegador. Configure o Supabase para usar banco de dados on-line.</span><button onClick={() => notify('Abra o arquivo LEIA-ME.md e siga a etapa de conexão com o Supabase.')}>Como conectar?</button></div>}
@@ -418,10 +451,22 @@ function AuthScreen({
   busy,
   error,
   message,
+  theme,
+  onToggleTheme,
 }) {
   const submitHandler = recoveryMode ? onRecoverySubmit : onSubmit
 
-  return <div className="auth-page">
+  return <div className="auth-page" data-theme={theme}>
+    <button
+      className="icon-btn theme-toggle auth-theme-toggle"
+      type="button"
+      onClick={onToggleTheme}
+      aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+      title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
+      aria-pressed={theme === 'dark'}
+    >
+      {theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}
+    </button>
     <div className="auth-visual">
       <div className="auth-brand"><div className="brand-mark"><Navigation size={21}/></div><strong>ROTA<span>FORTE</span></strong></div>
       <div className="auth-hero-copy"><span className="eyebrow">CONTROLE SUA JORNADA</span><h1>Suas rotas.<br/><em>Sob controle.</em></h1><p>Organize motoristas, caminhões e entregas em uma plataforma feita para quem move o Brasil.</p></div>

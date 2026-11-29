@@ -6,3 +6,162 @@
 @media(max-width:850px){.sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:15px 0 40px #061a2b35}.sidebar.sidebar-open{transform:translateX(0)}.sidebar-close,.menu-toggle{display:grid}.main-content{margin-left:0;width:100%}.topbar{height:78px;padding:0 21px}.menu-toggle{color:#71869a}.page-body{padding:23px 21px}.footer{padding:15px 21px}.demo-banner{margin-left:21px;margin-right:21px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-value-row{flex-direction:row;align-items:baseline}.dashboard-grid{grid-template-columns:1fr 1fr}.auth-page{grid-template-columns:.9fr 1.1fr}.auth-visual{padding-left:5vw;padding-right:5vw}.auth-hero-copy h1{font-size:45px}.recent-route-details{min-width:110px}}
 @media(max-width:620px){.topbar{padding:0 15px;height:73px}.breadcrumb{font-size:8px}.topbar h1{font-size:15px}.today-chip{display:none}.page-body{padding:20px 14px}.footer{padding:14px;font-size:8px}.footer span:last-child{display:none}.demo-banner{margin:12px 14px 0;align-items:flex-start;font-size:10px;line-height:1.5;flex-wrap:wrap}.demo-banner button{margin-left:25px}.welcome-row{align-items:flex-start;gap:12px;flex-direction:column}.welcome-row h2{font-size:20px}.welcome-row p{font-size:11px;line-height:1.5}.welcome-row>.primary-btn{height:36px}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-icon{width:31px;height:31px;margin-bottom:10px}.stat-label{font-size:9px;line-height:1.4;display:block;min-height:25px}.stat-value-row{display:grid;gap:2px;margin-top:5px}.stat-value-row strong{font-size:22px}.stat-trend{font-size:8px}.dashboard-grid{grid-template-columns:1fr}.route-panel,.fleet-panel,.recent-panel{padding:16px}.trip-summary{gap:25px}.trip-legend{grid-template-columns:1fr 1fr;gap:10px}.trip-legend span{font-size:9px}.route-shortcuts{gap:6px}.route-shortcuts button{gap:6px;padding:7px 5px}.route-shortcuts b{font-size:9px}.route-shortcuts small{font-size:8px}.shortcut-icon{width:28px;height:28px}.fleet-visual{height:130px}.recent-route-row{gap:8px;flex-wrap:wrap}.recent-route-main{min-width:calc(100% - 50px)}.recent-route-details{padding-left:42px;min-width:0;flex:1}.recent-route-distance{margin-left:auto}.recent-route-main span{font-size:8px}.recent-route-distance .status-pill{font-size:8px}.records-toolbar{align-items:stretch;flex-direction:column}.search-field{width:100%}.toolbar-actions{width:100%}.toolbar-actions>*{flex:1}.toolbar-actions .secondary-btn{padding:0 8px;font-size:9px}.toolbar-actions .primary-btn{padding:0 9px;font-size:9px}.section-intro{margin-bottom:17px}.table-meta{padding:13px}.crud-note{align-items:flex-start;line-height:1.5}.modal-backdrop{padding:10px}.record-modal{max-height:calc(100vh - 20px)}.modal-header{padding:15px}.modal-body{padding:15px}.form-grid{grid-template-columns:1fr;gap:12px}.field-full{grid-column:auto}.modal-footer{padding:12px 15px}.toast{right:12px;bottom:12px;font-size:10px}.auth-page{grid-template-columns:1fr}.auth-visual{display:none}.auth-panel{min-height:100vh;padding:26px 22px}.auth-mobile-brand{display:flex;align-items:center;gap:10px;margin-bottom:60px}.auth-mobile-brand strong{font:800 17px Manrope,sans-serif;color:#192e43}.auth-panel-inner{max-width:390px}.auth-panel h2{font-size:25px}.auth-subtitle{line-height:1.6}.auth-secure{margin-top:31px}}
 @media(max-width:375px){.stat-trend{white-space:normal}.trip-summary{gap:17px}.trip-total strong{font-size:30px}.trip-legend{gap:8px}.route-shortcuts button>svg{display:none}.topbar h1{font-size:14px}}
+/* Tema escuro */
+:root[data-theme='dark']{
+  color-scheme:dark;
+  color:#e6edf5;
+  background:#101923;
+  --navy:#0b1723;
+  --navy-2:#14283c;
+  --blue-soft:#1a3045;
+  --muted:#a0adba;
+  --line:#2a3949;
+  --shadow:0 10px 30px rgba(0,0,0,.22)
+}
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] .app-shell,
+:root[data-theme='dark'] .loading-screen{background:#101923;color:#e6edf5}
+:root[data-theme='dark'] .main-content{background:#111d29}
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .panel,
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .record-modal,
+:root[data-theme='dark'] .secondary-btn,
+:root[data-theme='dark'] .search-field,
+:root[data-theme='dark'] .toast,
+:root[data-theme='dark'] .input-with-icon{background:#172433;border-color:#2b3b4d;color:#dce6ef}
+:root[data-theme='dark'] .auth-page,
+:root[data-theme='dark'] .auth-panel{background:#111d29}
+:root[data-theme='dark'] .app-shell,
+:root[data-theme='dark'] .auth-page,
+:root[data-theme='dark'] .loading-screen{transition:background-color .2s ease,color .2s ease}
+:root[data-theme='dark'] .topbar{border-bottom-color:#29394a}
+:root[data-theme='dark'] .footer,
+:root[data-theme='dark'] .profile-row,
+:root[data-theme='dark'] .route-shortcuts,
+:root[data-theme='dark'] .fleet-legend,
+:root[data-theme='dark'] .recent-route-row,
+:root[data-theme='dark'] .modal-header,
+:root[data-theme='dark'] .modal-footer,
+:root[data-theme='dark'] td{border-color:#29394a}
+:root[data-theme='dark'] .modal-footer,
+:root[data-theme='dark'] .today-chip,
+:root[data-theme='dark'] .route-shortcuts button,
+:root[data-theme='dark'] thead,
+:root[data-theme='dark'] .progress-track{background:#1c2b3a}
+:root[data-theme='dark'] .route-shortcuts button:hover,
+:root[data-theme='dark'] tbody tr:hover,
+:root[data-theme='dark'] .secondary-btn:hover{background:#24374a}
+:root[data-theme='dark'] .icon-btn:hover{background:#26394c;color:#d8e8f7}
+:root[data-theme='dark'] .sidebar .icon-btn:hover{background:#213d57;color:#fff}
+:root[data-theme='dark'] .theme-toggle{border:1px solid #34485b;background:#1c2b3a;color:#a9c9e6}
+:root[data-theme='dark'] .theme-toggle:hover{background:#26394c;color:#d4eaff}
+:root[data-theme='dark'] .demo-banner{background:#332b1c;border-color:#62502d;color:#e6c47e}
+:root[data-theme='dark'] .demo-banner button{color:#f1c66c}
+:root[data-theme='dark'] .top-avatar{background:#24425e;color:#c5e1f8}
+:root[data-theme='dark'] .topbar h1,
+:root[data-theme='dark'] .welcome-row h2,
+:root[data-theme='dark'] .stat-value-row strong,
+:root[data-theme='dark'] .panel-heading h3,
+:root[data-theme='dark'] .trip-total strong,
+:root[data-theme='dark'] .trip-legend b,
+:root[data-theme='dark'] .fleet-legend b,
+:root[data-theme='dark'] .route-shortcuts b,
+:root[data-theme='dark'] .fleet-visual-ring strong,
+:root[data-theme='dark'] .recent-route-main b,
+:root[data-theme='dark'] .section-intro h2,
+:root[data-theme='dark'] .table-meta b,
+:root[data-theme='dark'] .primary-cell b,
+:root[data-theme='dark'] .route-line-cell b,
+:root[data-theme='dark'] .modal-header h2,
+:root[data-theme='dark'] .form-field label,
+:root[data-theme='dark'] .empty-state h3,
+:root[data-theme='dark'] .auth-panel h2,
+:root[data-theme='dark'] .auth-mobile-brand strong,
+:root[data-theme='dark'] .auth-form>label{color:#e6edf5}
+:root[data-theme='dark'] .breadcrumb,
+:root[data-theme='dark'] .footer,
+:root[data-theme='dark'] .welcome-row p,
+:root[data-theme='dark'] .section-intro p,
+:root[data-theme='dark'] .stat-label,
+:root[data-theme='dark'] .stat-trend,
+:root[data-theme='dark'] .trip-total span,
+:root[data-theme='dark'] .trip-legend span,
+:root[data-theme='dark'] .fleet-legend span,
+:root[data-theme='dark'] .progress-caption,
+:root[data-theme='dark'] .route-shortcuts small,
+:root[data-theme='dark'] .recent-route-main span,
+:root[data-theme='dark'] .recent-route-details span,
+:root[data-theme='dark'] .recent-route-distance>b,
+:root[data-theme='dark'] .muted-cell,
+:root[data-theme='dark'] .primary-cell small,
+:root[data-theme='dark'] .route-line-cell,
+:root[data-theme='dark'] .crud-note,
+:root[data-theme='dark'] .empty-state p,
+:root[data-theme='dark'] .table-meta,
+:root[data-theme='dark'] th,
+:root[data-theme='dark'] .auth-subtitle,
+:root[data-theme='dark'] .auth-switch,
+:root[data-theme='dark'] .auth-secure,
+:root[data-theme='dark'] .required-note{color:#a7b6c5}
+:root[data-theme='dark'] .today-chip{border-color:#2b3b4d;color:#b5c3d1}
+:root[data-theme='dark'] .breadcrumb b,
+:root[data-theme='dark'] .text-btn,
+:root[data-theme='dark'] .auth-switch button{color:#82bdf0}
+:root[data-theme='dark'] .text-btn:hover{color:#b6dcff}
+:root[data-theme='dark'] .form-field input,
+:root[data-theme='dark'] .form-field select,
+:root[data-theme='dark'] .form-field textarea,
+:root[data-theme='dark'] .input-with-icon input{background:#101a25;color:#e2ebf4;border-color:#34485b}
+:root[data-theme='dark'] .search-field input{background:transparent;color:#e2ebf4}
+:root[data-theme='dark'] .search-field input::placeholder,
+:root[data-theme='dark'] .form-field input::placeholder,
+:root[data-theme='dark'] .form-field textarea::placeholder,
+:root[data-theme='dark'] .input-with-icon input::placeholder{color:#8092a5}
+:root[data-theme='dark'] .search-field:focus-within,
+:root[data-theme='dark'] .form-field input:focus,
+:root[data-theme='dark'] .form-field select:focus,
+:root[data-theme='dark'] .form-field textarea:focus,
+:root[data-theme='dark'] .input-with-icon:focus-within{border-color:#5b9bd0;box-shadow:0 0 0 3px rgba(91,155,208,.18)}
+:root[data-theme='dark'] .table-panel{background:#172433}
+:root[data-theme='dark'] td{color:#bfccd8}
+:root[data-theme='dark'] .plate-tag{background:#1c2b3a;border-color:#34485b;color:#d8e4ee}
+:root[data-theme='dark'] .row-action.edit:hover{background:#20354a;border-color:#2a4863}
+:root[data-theme='dark'] .row-action.delete:hover{background:#3a292c;border-color:#58373b}
+:root[data-theme='dark'] .stat-icon.blue,
+:root[data-theme='dark'] .section-icon,
+:root[data-theme='dark'] .recent-route-icon,
+:root[data-theme='dark'] .modal-icon,
+:root[data-theme='dark'] .route-avatar{background:#1b344a;color:#91c8f6}
+:root[data-theme='dark'] .stat-icon.orange,
+:root[data-theme='dark'] .type-pill.responsavel{background:#3a3021;color:#e9c47f}
+:root[data-theme='dark'] .stat-icon.purple,
+:root[data-theme='dark'] .table-avatar,
+:root[data-theme='dark'] .type-pill.ajudante{background:#2b2540;color:#c5b4ef}
+:root[data-theme='dark'] .stat-icon.green,
+:root[data-theme='dark'] .green-bg,
+:root[data-theme='dark'] .truck-avatar,
+:root[data-theme='dark'] .type-pill.cliente{background:#1d392f;color:#8bd1ad}
+:root[data-theme='dark'] .purple-bg,
+:root[data-theme='dark'] .type-pill.motorista{background:#1b344a;color:#91c8f6}
+:root[data-theme='dark'] .fleet-visual-ring{border-color:#294057;outline-color:#1a2938}
+:root[data-theme='dark'] .status-pill.planejada{background:#1b344a;color:#9dc9ef}
+:root[data-theme='dark'] .status-pill.em_andamento,
+:root[data-theme='dark'] .status-pill.em_viagem{background:#3a3021;color:#e9c47f}
+:root[data-theme='dark'] .status-pill.concluida,
+:root[data-theme='dark'] .status-pill.disponivel{background:#1d392f;color:#8bd1ad}
+:root[data-theme='dark'] .status-pill.cancelada,
+:root[data-theme='dark'] .status-pill.manutencao{background:#3a292c;color:#e9a0a4}
+:root[data-theme='dark'] .auth-feedback.error{background:#3a292c;color:#f0a5aa}
+:root[data-theme='dark'] .auth-feedback.success{background:#1d392f;color:#94d5b4}
+:root[data-theme='dark'] .loading-mark{background:#1b344a;color:#91c8f6}
+:root[data-theme='dark'] .loading-bar{background:#29394a}
+:root[data-theme='dark'] .auth-theme-toggle{color:#a9c9e6}
+.auth-page{position:relative}
+.theme-toggle{flex-shrink:0}
+.auth-theme-toggle{position:absolute;top:18px;right:18px;z-index:5}
+@media(prefers-reduced-motion:reduce){
+  :root[data-theme='dark'] .app-shell,
+  :root[data-theme='dark'] .auth-page,
+  :root[data-theme='dark'] .loading-screen{transition:none}
+}
