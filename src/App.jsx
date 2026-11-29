@@ -101,6 +101,7 @@ function App() {
   const [authReady, setAuthReady] = useState(!hasSupabaseConfig)
   const [loadingData, setLoadingData] = useState(hasSupabaseConfig)
   const [authMode, setAuthMode] = useState('login')
+  const [recoveryMode, setRecoveryMode] = useState(false)
   const [authForm, setAuthForm] = useState({ email: '', password: '' })
   const [authMessage, setAuthMessage] = useState('')
   const [authError, setAuthError] = useState('')
@@ -250,14 +251,24 @@ function App() {
     setAuthBusy(true)
     setAuthError('')
     setAuthMessage('')
+
     try {
       if (authMode === 'register') {
-        const { data: result, error } = await supabase.auth.signUp({ email: authForm.email, password: authForm.password })
+        const { data: result, error } = await supabase.auth.signUp({
+          email: authForm.email,
+          password: authForm.password,
+        })
+
         if (error) throw error
-        if (result.session) setSession(result.session)
-        else setAuthMessage('Cadastro recebido! Verifique seu e-mail para confirmar a conta e depois entre no sistema.')
+
+        if (result.session) {
+          setSession(result.session)
+        } else {
+          setAuthMessage('Cadastro recebido! Verifique seu e-mail para confirmar a conta e depois entre no sistema.')
+        }
       } else {
         const { data: result, error } = await supabase.auth.signInWithPassword(authForm)
+
         if (error) throw error
         setSession(result.session)
       }
@@ -268,6 +279,27 @@ function App() {
     }
   }
 
+  async function handlePasswordRecovery(event) {
+    event.preventDefault()
+    setAuthBusy(true)
+    setAuthError('')
+    setAuthMessage('')
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        authForm.email,
+        { redirectTo: window.location.origin + '/' }
+      )
+
+      if (error) throw error
+
+      setAuthMessage('Se esse e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.')
+    } catch (error) {
+      setAuthError(error.message || 'Não foi possível solicitar a recuperação.')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
   async function handleLogout() {
     if (hasSupabaseConfig) await supabase.auth.signOut()
     setSession(null)
@@ -293,9 +325,10 @@ function App() {
   if (hasSupabaseConfig && !authReady) return <LoadingScreen label="Verificando acesso..." />
   if (hasSupabaseConfig && !session) {
     return <AuthScreen
-      authMode={authMode} setAuthMode={setAuthMode} authForm={authForm} setAuthForm={setAuthForm}
-      onSubmit={handleAuth} busy={authBusy} error={authError} message={authMessage}
-    />
+      authMode={authMode} setAuthMode={setAuthMode} recoveryMode={recoveryMode} setRecoveryMode={setRecoveryMode}
+      authForm={authForm} setAuthForm={setAuthForm}
+      onSubmit={handleAuth} onRecoverySubmit={handlePasswordRecovery}
+      busy={authBusy} error={authError} message={authMessage}    />
   }
 
   return (
@@ -373,7 +406,21 @@ function LoadingScreen({ label, compact = false }) {
   return <div className={`loading-screen ${compact ? 'loading-compact' : ''}`}><div className="loading-mark"><Navigation size={22}/></div><strong>{label}</strong><div className="loading-bar"><span/></div></div>
 }
 
-function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, onSubmit, busy, error, message }) {
+function AuthScreen({
+  authMode,
+  setAuthMode,
+  recoveryMode,
+  setRecoveryMode,
+  authForm,
+  setAuthForm,
+  onSubmit,
+  onRecoverySubmit,
+  busy,
+  error,
+  message,
+}) {
+  const submitHandler = recoveryMode ? onRecoverySubmit : onSubmit
+
   return <div className="auth-page">
     <div className="auth-visual">
       <div className="auth-brand"><div className="brand-mark"><Navigation size={21}/></div><strong>ROTA<span>FORTE</span></strong></div>
@@ -381,15 +428,106 @@ function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, onSubmit, bu
       <div className="road-illustration"><div className="road-line"/><div className="road-pin pin-a"><MapPin size={18}/></div><div className="road-pin pin-b"><MapPin size={18}/></div><div className="road-truck"><Truck size={34}/></div></div>
       <div className="auth-visual-foot"><span><ShieldCheck size={15}/> Gestão simples e organizada</span><span>ROTA FORTE · 2026</span></div>
     </div>
-    <div className="auth-panel"><div className="auth-panel-inner"><div className="auth-mobile-brand"><div className="brand-mark"><Navigation size={21}/></div><strong>ROTA<span>FORTE</span></strong></div><span className="eyebrow">ÁREA DE ACESSO</span><h2>{authMode === 'login' ? 'Bem-vindo de volta' : 'Crie sua conta'}</h2><p className="auth-subtitle">{authMode === 'login' ? 'Entre para gerenciar sua operação de transporte.' : 'Cadastre-se para começar a organizar sua frota.'}</p>
-      <form onSubmit={onSubmit} className="auth-form"><label>E-mail<div className="input-with-icon"><Mail size={17}/><input type="email" required autoComplete="email" placeholder="voce@empresa.com" value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}/></div></label><label>Senha<div className="input-with-icon"><LockKeyhole size={17}/><input type="password" required minLength={6} autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} placeholder="Mínimo de 6 caracteres" value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}/></div></label>
-        {error && <div className="auth-feedback error"><AlertCircle size={16}/>{error}</div>}{message && <div className="auth-feedback success"><CheckCircle2 size={16}/>{message}</div>}
-        <button className="primary-btn auth-submit" disabled={busy}>{busy ? 'Aguarde...' : authMode === 'login' ? 'Entrar no sistema' : 'Criar minha conta'}<ArrowRight size={17}/></button>
-      </form><div className="auth-switch">{authMode === 'login' ? 'Ainda não tem uma conta?' : 'Já possui uma conta?'} <button onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login') }}>{authMode === 'login' ? 'Cadastre-se' : 'Fazer login'}</button></div><div className="auth-secure"><ShieldCheck size={15}/> Acesso protegido pelo Supabase Auth</div>
-    </div></div>
+
+    <div className="auth-panel">
+      <div className="auth-panel-inner">
+        <div className="auth-mobile-brand"><div className="brand-mark"><Navigation size={21}/></div><strong>ROTA<span>FORTE</span></strong></div>
+        <span className="eyebrow">ÁREA DE ACESSO</span>
+        <h2>
+          {recoveryMode
+            ? 'Recuperar sua senha'
+            : authMode === 'login'
+              ? 'Bem-vindo de volta'
+              : 'Crie sua conta'}
+        </h2>
+        <p className="auth-subtitle">
+          {recoveryMode
+            ? 'Informe seu e-mail para receber as instruções de redefinição.'
+            : authMode === 'login'
+              ? 'Entre para gerenciar sua operação de transporte.'
+              : 'Cadastre-se para começar a organizar sua frota.'}
+        </p>
+
+        <form onSubmit={submitHandler} className="auth-form">
+          <label>
+            E-mail
+            <div className="input-with-icon">
+              <Mail size={17}/>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="voce@empresa.com"
+                value={authForm.email}
+                onChange={(event) => setAuthForm({ ...authForm, email: event.target.value })}
+              />
+            </div>
+          </label>
+
+          {!recoveryMode && (
+            <label>
+              Senha
+              <div className="input-with-icon">
+                <LockKeyhole size={17}/>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete={authMode === 'login' ? 'current-password' : 'new-password'}
+                  placeholder="Mínimo de 6 caracteres"
+                  value={authForm.password}
+                  onChange={(event) => setAuthForm({ ...authForm, password: event.target.value })}
+                />
+              </div>
+            </label>
+          )}
+
+          {error && <div className="auth-feedback error"><AlertCircle size={16}/>{error}</div>}
+          {message && <div className="auth-feedback success"><CheckCircle2 size={16}/>{message}</div>}
+
+          <button className="primary-btn auth-submit" disabled={busy}>
+            {busy
+              ? 'Aguarde...'
+              : recoveryMode
+                ? 'Enviar instruções'
+                : authMode === 'login'
+                  ? 'Entrar no sistema'
+                  : 'Criar minha conta'}
+            <ArrowRight size={17}/>
+          </button>
+        </form>
+
+        {recoveryMode ? (
+          <div className="auth-switch">
+            Lembrou sua senha?{' '}
+            <button type="button" onClick={() => setRecoveryMode(false)}>Voltar ao login</button>
+          </div>
+        ) : (
+          <>
+            <div className="auth-switch">
+              {authMode === 'login' ? 'Ainda não tem uma conta?' : 'Já possui uma conta?'}{' '}
+              <button
+                type="button"
+                onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
+              >
+                {authMode === 'login' ? 'Cadastre-se' : 'Fazer login'}
+              </button>
+            </div>
+            {authMode === 'login' && (
+              <div className="auth-switch">
+                <button type="button" onClick={() => setRecoveryMode(true)}>
+                  Esqueci minha senha
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        <div className="auth-secure"><ShieldCheck size={15}/> Acesso protegido pelo Supabase Auth</div>
+      </div>
+    </div>
   </div>
 }
-
 function Dashboard({ data, onNavigate, onCreate }) {
   const running = data.rotas.filter((routeItem) => routeItem.status === 'em_andamento').length
   const planned = data.rotas.filter((routeItem) => routeItem.status === 'planejada').length
