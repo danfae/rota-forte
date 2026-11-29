@@ -1,0 +1,52 @@
+PROMPT PARA O PROMPT COWBOY / CHATGPT
+
+Atue como um desenvolvedor full stack sênior e designer UX/UI. Crie um sistema web profissional, responsivo e funcional chamado “ROTA FORTE”, com o tema “Gestão de Rotas para Motoristas de Caminhão”. O projeto será apresentado como atividade acadêmica e deverá demonstrar integração entre front-end, back-end/banco de dados e publicação na internet.
+
+TECNOLOGIAS OBRIGATÓRIAS
+- React com Vite (não usar JavaScript puro como arquitetura principal).
+- HTML5, CSS3 e JavaScript moderno.
+- Supabase como banco de dados PostgreSQL e autenticação.
+- GitHub para versionamento e Vercel para hospedagem.
+- Usar @supabase/supabase-js e variáveis de ambiente VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY.
+- Não utilizar chave secret ou service_role no navegador.
+
+OBJETIVO DO SISTEMA
+Criar um painel administrativo para uma pequena transportadora organizar pessoas, motoristas, caminhões, rotas e viagens. O visual deve ser profissional, moderno, intuitivo, adaptado para computador e celular, com identidade visual inspirada em logística e transporte rodoviário. Usar o nome ROTA FORTE.
+
+MÓDULOS E FUNCIONALIDADES
+1. Autenticação: cadastro de usuário, login, logout e sessão usando Supabase Auth.
+2. Dashboard: cards com total de pessoas, caminhões, rotas, viagens em andamento, rotas planejadas e concluídas; resumo da frota; últimas rotas cadastradas.
+3. CRUD DE PESSOAS (obrigatório e completo): Create, Read, Update e Delete. Cadastrar nome, tipo (motorista, ajudante, cliente ou responsável), CPF, telefone, e-mail, CNH, categoria da CNH, cidade e observações. Incluir busca, validação e confirmação antes de excluir.
+4. CRUD DE CAMINHÕES: cadastrar placa, marca, modelo, ano, capacidade em toneladas, situação (disponível, em viagem ou manutenção) e observações. Incluir consulta, edição, exclusão e busca.
+5. CRUD DE ROTAS/VIAGENS: cadastrar nome da rota, origem, destino, distância em km, pedágios estimados, data de saída, motorista responsável, caminhão associado, status (planejada, em andamento, concluída ou cancelada) e observações. Permitir listar, pesquisar, editar e excluir.
+6. Relacionamentos: cada rota deve poder ser associada a um motorista cadastrado e a um caminhão cadastrado.
+7. Relatórios: permitir exportar listagens para CSV.
+8. Feedback visual: mensagens de sucesso e erro, validação dos formulários, estados vazios e carregamento.
+
+BANCO DE DADOS E SEGURANÇA
+- Criar tabelas PostgreSQL no Supabase: pessoas, caminhoes e rotas.
+- Criar chaves primárias, relacionamentos, campos de data, restrições e índices adequados.
+- Ativar Row Level Security (RLS) em todas as tabelas.
+- Cada registro deve pertencer ao usuário autenticado por user_id = auth.uid().
+- Criar políticas separadas de SELECT, INSERT, UPDATE e DELETE para usuários autenticados, de modo que cada usuário só veja e altere seus próprios registros.
+- Fornecer o SQL completo e explicar onde executá-lo no SQL Editor do Supabase.
+- A aplicação deve usar somente a chave Publishable no front-end. Nunca expor a chave service_role.
+
+EXPERIÊNCIA DO USUÁRIO
+- Menu lateral com Visão geral, Pessoas, Caminhões e Rotas e viagens.
+- Dashboard com indicadores e resumo visual.
+- Formulários em modal, tabelas com busca e botões de editar/excluir.
+- Layout responsivo e acessível, em português do Brasil.
+- Inserir dados fictícios somente para demonstração local, identificados como dados de demonstração. Os dados reais devem ser carregados e salvos no Supabase.
+
+ENTREGA TÉCNICA
+- Organizar os arquivos em uma estrutura clara de projeto React + Vite.
+- Entregar todos os arquivos necessários, sem omitir trechos de código.
+- Incluir package.json, .env.example, .gitignore, componentes React, CSS e arquivo SQL.
+- Incluir README com passo a passo para Windows: abrir no VS Code, instalar dependências, configurar Supabase, executar localmente, criar repositório GitHub e publicar na Vercel.
+- Informar os comandos exatos: npm install, npm run dev e npm run build.
+- Explicar como configurar no Vercel as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY e fazer novo deploy.
+- Não inventar URL, chave, conta ou credenciais do usuário. Usar placeholders e explicar onde copiar os valores.
+- Antes de finalizar, revisar os imports, nomes das tabelas, campos do banco, relacionamentos e chamadas do Supabase para evitar código incompatível.
+
+O resultado deve ser um projeto acadêmico demonstrável, que funcione de verdade e permita testar o CRUD completo de pessoas, caminhões e rotas.
